@@ -1,0 +1,6 @@
+@HMWSSB_Works_Management_API_HostAddress = http://localhost:5080
+
+GET {{HMWSSB_Works_Management_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
