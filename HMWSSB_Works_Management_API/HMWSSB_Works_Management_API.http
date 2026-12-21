@@ -1,6 +1,26 @@
-@HMWSSB_Works_Management_API_HostAddress = http://localhost:5080
+@host = http://localhost:5080
 
-GET {{HMWSSB_Works_Management_API_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Login (copy "token" from the answer into @token below)
+POST {{host}}/api/Authentication/Login
+Content-Type: application/json
+
+{ "username": "mgr.uppal", "password": "Hmwssb@123" }
 
 ###
+@token = paste-token-here
+
+### 2. Everything the web app loads after login
+GET {{host}}/api/works/load
+Authorization: Bearer {{token}}
+
+### 3. Short list of works
+GET {{host}}/api/works/proposals?search=Uppal&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 4. One work
+GET {{host}}/api/works/proposal?id=WM/2026-27/0101
+Authorization: Bearer {{token}}
+
+### 5. Users (Admin only - login as admin first)
+GET {{host}}/api/User/GetAllUsers
+Authorization: Bearer {{token}}
